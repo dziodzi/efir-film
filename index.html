@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="«Эфир» — художественный фильм Алексея Неймышева и Марии Баевой об Ольге Берггольц.">
+<title>Эфир — фильм об Ольге Берггольц</title>
+<style>
+
+:root { color-scheme: dark; --wall:#151515; --paper:#eee9df; --muted:#bfb7ab; --rule:#504942; --signal:#f29187; --serif:Georgia,serif; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--paper); background:var(--wall); font:16px/1.6 system-ui,sans-serif; }
+a { color:inherit; text-underline-offset:.28em; }
+a:hover { color:var(--signal); }
+:focus-visible { outline:2px solid var(--signal); outline-offset:4px; }
+img,video { display:block; max-width:100%; height:auto; }
+figure,dl,p { margin:0; }
+p+p { margin-top:1em; }
+button { font:inherit; color:inherit; }
+[hidden] { display:none !important; }
+.sheet { width:min(100%,1600px); margin:auto; padding:clamp(15px,4vw,66px); display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:clamp(20px,4vw,68px); align-items:start; }
+.identity { min-width:0; }
+.identity-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:11px; }
+.identity-head p { margin:0; font-size:.77rem; color:var(--muted); }
+h1 { font:900 clamp(2.9rem,5.9vw,6.5rem)/.83 "Arial Black",system-ui,sans-serif; letter-spacing:-.07em; margin:0 0 0 -.06em; }
+.identity figure { margin-top:14px; }
+.identity img { width:100%; }
+.identity figcaption { color:var(--muted); font-size:.84rem; margin-top:8px; }
+.identity p.byline { color:var(--muted); font-size:.89rem; margin-top:12px; }
+.dossier { min-width:0; }
+nav { display:flex; flex-wrap:wrap; gap:2px 19px; padding-block:0 9px; border-bottom:1px solid var(--rule); }
+nav a { text-decoration:none; font-size:.89rem; padding:5px 0; }
+nav a[aria-current="page"] { color:var(--signal); text-decoration:underline; text-decoration-thickness:2px; }
+.panel { padding:clamp(23px,3vw,44px) 0 21px; min-width:0; }
+.panel+.panel:not([hidden]) { border-top:1px solid var(--rule); }
+.js .panel+.panel:not([hidden]) { border-top:0; }
+h2 { font:normal clamp(1.85rem,3.25vw,3.55rem)/1.05 var(--serif); letter-spacing:-.035em; margin:0 0 18px; text-wrap:balance; }
+.synopsis { font:clamp(1.1rem,1.65vw,1.48rem)/1.45 var(--serif); }
+.copy { max-width:59ch; }
+.copy p+p { color:var(--muted); }
+.trailer-link { display:inline-flex; gap:.7em; align-items:center; margin-top:23px; border-bottom:1px solid var(--signal); padding:.3em 0; text-decoration:none; }
+.trailer-link small { color:var(--muted); }
+.note { border-top:1px solid var(--rule); margin-top:24px; padding-top:12px; color:var(--muted); font-size:.85rem; }
+.video-grid { display:grid; gap:20px; max-width:848px; }
+video { width:100%; object-fit:contain; background:#050505; }
+#trailer { aspect-ratio:848/448; }
+#shooting { aspect-ratio:848/464; }
+figcaption { margin-top:7px; color:var(--muted); font-size:.86rem; }
+.gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.gallery button { width:100%; border:0; padding:0; background:transparent; cursor:zoom-in; }
+.gallery img { width:100%; }
+.festival ul { list-style:none; margin:0; padding:0; }
+.festival li, dl div { border-top:1px solid var(--rule); padding:10px 0; }
+.festival strong { display:block; }
+blockquote { margin:20px 0 0; font:1.22rem/1.45 var(--serif); }
+cite { display:block; color:var(--muted); font:normal .83rem/1.5 system-ui,sans-serif; margin-top:7px; }
+dl div { display:grid; grid-template-columns:minmax(112px,.75fr) minmax(0,1.1fr); gap:4px 15px; }
+dt { color:var(--muted); font-size:.9rem; }
+dd { margin:0; }
+.press-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(104px,.55fr); align-items:start; gap:18px; }
+.press-layout figure { max-width:220px; }
+.actions { display:flex; flex-direction:column; align-items:start; gap:8px; margin-top:15px; }
+dialog { border:1px solid var(--rule); background:var(--wall); color:var(--paper); padding:12px; width:max-content; max-width:96vw; max-height:94vh; }
+dialog::backdrop { background:#000d; }
+dialog img { width:auto; max-height:72vh; object-fit:contain; margin:auto; }
+.dialog-bar { display:flex; align-items:center; justify-content:space-between; gap:7px; margin-bottom:10px; }
+.dialog-bar button { border:1px solid var(--rule); background:transparent; cursor:pointer; padding:5px 9px; }
+@media (min-width:801px) { .identity { position:sticky; top:22px; } .dossier { padding-top:4px; } }
+ .video-choices { display:flex; flex-wrap:wrap; gap:9px 20px; border-bottom:1px solid var(--rule); margin-bottom:15px; }
+.video-choices button { cursor:pointer; background:none; border:0; border-bottom:2px solid transparent; padding:6px 0; }
+.video-choices button[aria-pressed="true"] { color:var(--signal); border-bottom-color:currentColor; }
+.video-choices small { color:var(--muted); margin-left:.45em; }
+.festivals .festival-list { padding:0; margin:0; list-style:none; }
+.festival-list li { border-top:1px solid var(--rule); display:grid; grid-template-columns:5.25rem minmax(0,1fr); gap:15px; padding:13px 0; }
+.festival-date { color:var(--signal); font:1.18rem/1.2 var(--serif); }
+.festival-date small { display:block; color:var(--muted); font:.76rem/1.4 system-ui,sans-serif; margin-top:4px; }
+.festival-list strong { display:block; line-height:1.35; margin-bottom:4px; }
+.festival-list p { color:var(--muted); font-size:.9rem; }
+.festivals blockquote { border-left:2px solid var(--signal); padding-left:15px; }
+.gallery button:hover img { opacity:.82; }
+.gallery button:focus-visible { position:relative; z-index:1; }
+@media (prefers-reduced-motion: no-preference) {
+  .video-choices button { transition:color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+  .video-choices button:active { transform:translateY(2px); }
+  .js .video-grid figure:not([hidden]) { animation:arrive 200ms ease-out both; }
+}
+@media (max-width:800px) {
+  .sheet { grid-template-columns:1fr; max-width:700px; gap:20px; }
+  .identity img { max-height:46vh; width:auto; margin-inline:auto; }
+  .identity figure { background:#0b0c0d; }
+  .identity figcaption { padding:0 7px 4px; }
+  nav { position:sticky; top:0; z-index:1; background:var(--wall); gap:0 14px; padding-block:6px; }
+}
+@media (max-width:380px) { nav { gap:0 12px; } nav a { font-size:.81rem; } dl div { grid-template-columns:1fr; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .identity-head, .identity figure { animation: arrive 420ms ease-out both; }
+  .identity figure { animation-delay: 55ms; }
+  .js .panel:not([hidden]) { animation: arrive 240ms ease-out both; }
+  dialog[open] { animation: arrive 200ms ease-out both; }
+  dialog[open]::backdrop { animation: fade-in 200ms ease-out both; }
+  a, .gallery img, .dialog-bar button {
+    transition: color 160ms ease, background-color 160ms ease,
+      border-color 160ms ease, opacity 160ms ease, transform 160ms ease;
+  }
+  nav a, .actions a { display: inline-block; }
+  nav a:active, .actions a:active, .trailer-link:active, .dialog-bar button:active {
+    transform: translateY(2px);
+  }
+  .gallery button:active img { opacity: .82; transform: scale(.985); }
+}
+.dialog-bar button:hover { background: #302a27; border-color: var(--muted); }
+nav a:active, .actions a:active, .trailer-link:active { color: var(--signal); }
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.site-footer { margin-top: auto; border-top: 1px solid var(--rule); background: #101010; }
+.footer-inner {
+  width: min(100%, 1600px); margin-inline: auto; padding: 19px clamp(15px,4vw,66px) 22px;
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 9px 24px;
+  color: var(--muted); font-size: .85rem;
+}
+.footer-inner strong { color: var(--paper); font-weight: 650; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.footer-links a { padding-block: 4px; }
+.footer-links a[aria-current="page"] { color: var(--signal); }
+@media (max-width: 560px) {
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="identity">
+<div class="identity-head"><h1>ЭФИР</h1><p>Россия, 2026 · 83 мин · 18+</p></div>
+<figure><img src="media/portrait-840.jpg" srcset="media/portrait-840.jpg 840w, media/portrait-1680.jpg 1680w" sizes="(max-width: 800px) 90vw, (max-width: 1600px) 46vw, 710px" width="1680" height="1169" fetchpriority="high" alt="Маргарита Таничева в роли Ольги Берггольц, кадр из буклета фильма."><figcaption>Маргарита Таничева в роли Ольги Берггольц</figcaption></figure>
+<p class="byline">Режиссёры Алексей Неймышев и Мария Баева</p>
+</header>
+<div class="dossier">
+<nav aria-label="Разделы фильма"><a href="#film">О фильме</a><a href="#video">Видео</a><a href="#frames">Кадры</a><a href="#festivals">Показы</a><a href="#team">Титры</a><a href="#materials">Пресса</a></nav>
+<section class="panel film" id="film" tabindex="-1"><h2>Фильм об Ольге Берггольц</h2>
+<div class="copy"><p class="synopsis">В блокадном Ленинграде поэтесса Ольга Берггольц работает на радио. В решающий день ей предстоит выбрать между прощанием с умирающим мужем и выступлением перед городом.</p>
+<p>История складывается из воспоминаний героини о репрессиях и блокаде. Чёрно-белые кадры и резкие тени отсылают к немому кино и немецкому экспрессионизму, а работа с пространством — к театру Мейерхольда.</p></div>
+<a class="trailer-link" href="#video"><span aria-hidden="true">▶</span> Смотреть трейлер <small>1:22</small></a>
+<p class="note">Мировая премьера · 48-й Московский международный кинофестиваль</p></section>
+<section class="panel video" id="video" tabindex="-1">
+<h2>Трейлер и съёмки</h2>
+<div class="video-choices" role="group" aria-label="Выбор ролика" hidden>
+<button type="button" data-video="trailer" aria-pressed="true">Трейлер <small>1:22</small></button>
+<button type="button" data-video="shooting" aria-pressed="false">Со съёмок <small>2:04</small></button>
+</div>
+<div class="video-grid"><figure><video id="trailer" controls playsinline preload="metadata" width="848" height="448" poster="media/frame-19.jpg" src="media/trailer.mp4" aria-label="Трейлер фильма «Эфир»"></video><figcaption>Трейлер · 1:22 · 18+</figcaption></figure>
+<figure><video id="shooting" controls playsinline preload="metadata" width="848" height="464" poster="media/extra.jpg" src="media/extra.mp4" aria-label="Репортаж со съёмок фильма «Эфир»"></video><figcaption>Репортаж со съёмок · 2:04</figcaption></figure></div>
+</section>
+<section class="panel frames" id="frames" tabindex="-1">
+<h2>Кадры из фильма</h2>
+<div class="gallery">
+<button type="button"><img src="media/still-01.jpg" width="949" height="669" alt="Крупный план Ольги Берггольц" loading="lazy"></button>
+<button type="button"><img src="media/still-02.jpg" width="1022" height="720" alt="Ольга в полумраке" loading="lazy"></button>
+<button type="button"><img src="media/still-03.jpg" width="1021" height="720" alt="Мужчина в тёмном костюме" loading="lazy"></button>
+<button type="button"><img src="media/still-04.jpg" width="1239" height="876" alt="Группа людей в зимней одежде" loading="lazy"></button>
+</div>
+</section>
+<section class="panel festivals" id="festivals" tabindex="-1">
+<h2>Фестивальные показы</h2>
+<ul class="festival-list">
+<li><time class="festival-date" datetime="2026-04-20">20 апреля<small>2026</small></time><div><strong>48-й Московский международный кинофестиваль</strong><p>Мировая премьера в кинотеатре «Октябрь». Программа «Специальные показы».</p></div></li>
+<li><span class="festival-date">«Свои»</span><div><strong>МКФ «Зеркало» имени Андрея Тарковского</strong><p>Один из 14 финалистов программы российского кино.</p></div></li>
+</ul>
+<blockquote>«„Эфир“ меня заворожил: некоторые сцены пересмотрел, некоторые кадры остановил и долго рассматривал.»<cite>Али Хамраев, кинорежиссёр</cite></blockquote>
+</section>
+<section class="panel team" id="team" tabindex="-1">
+<h2>Команда фильма</h2>
+<dl><div><dt>Режиссёры</dt><dd>Алексей Неймышев, Мария Баева</dd></div><div><dt>В роли Ольги Берггольц</dt><dd>Маргарита Таничева</dd></div><div><dt>Авторы сценария</dt><dd>Виктория Фомина, Мария Баева</dd></div><div><dt>Оператор-постановщик</dt><dd>Александр Буров</dd></div><div><dt>Генеральный продюсер</dt><dd>Алексей Неймышев</dd></div><div><dt>Продюсеры</dt><dd>Лев Неймышев, Роман Дашкин</dd></div><div><dt>Производство</dt><dd>«Новые стандарты» (Neymaxx Multimedia). Съёмки на киностудии «Ленфильм».</dd></div></dl>
+</section>
+<section class="panel materials" id="materials" tabindex="-1"><h2>Материалы для прессы</h2>
+<div class="press-layout"><div><p>Питч-пакет, буклет и связь с продюсерской компанией.</p>
+<div class="actions"><a href="media/press-kit.pdf">Питч-пакет · PDF</a><a href="media/booklet.pdf">Буклет · PDF</a><a href="mailto:info@neymaxx.com">info@neymaxx.com</a></div>
+</div><figure class="film-poster"><a href="media/poster.jpg"><img src="media/poster.jpg" width="900" height="1272" alt="Постер фильма «Эфир» в полном размере" loading="lazy"></a><figcaption>Постер фильма</figcaption></figure></div></section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p><strong>Эфир</strong> · 2026 · 18+</p>
+<div class="footer-links">
+<a class="footer-press" href="#materials">Материалы для прессы</a>
+<a href="mailto:info@neymaxx.com">info@neymaxx.com</a>
+</div>
+</div>
+</footer>
+<dialog aria-label="Просмотр кадра">
+<div class="dialog-bar"><button type="button" data-step="-1" aria-label="Предыдущий кадр">←</button><span aria-live="polite"></span><button type="button" data-step="1" aria-label="Следующий кадр">→</button><form method="dialog"><button>Закрыть</button></form></div>
+<img alt="">
+</dialog>
+<script>
+const shots = [...document.querySelectorAll('.gallery button img')];
+const viewer = document.querySelector('dialog');
+const preview = viewer.querySelector('img');
+const count = viewer.querySelector('span');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let frameFade;
+preview.addEventListener('load', () => {
+  frameFade?.cancel();
+  if (viewer.open && !motionPreference.matches) {
+    frameFade = preview.animate([{ opacity: .55 }, { opacity: 1 }], {
+      duration: 185,
+      easing: 'ease-out'
+    });
+  }
+});
+let current = 0;
+function showShot(index) {
+  current = (index + shots.length) % shots.length;
+  preview.src = shots[current].src;
+  preview.alt = shots[current].alt;
+  count.textContent = (current + 1) + ' / ' + shots.length;
+}
+shots.forEach((shot, index) => shot.parentElement.addEventListener('click', () => {
+  showShot(index);
+  viewer.showModal();
+}));
+viewer.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+  showShot(current + Number(button.dataset.step));
+}));
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showShot(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+const links = [...document.querySelectorAll('nav a, .footer-press')];
+const panels = [...document.querySelectorAll('.panel')];
+const trailer = document.querySelector('#trailer');
+const openTrailer = document.querySelector('.trailer-link');
+
+function currentPanel() {
+  return panels.find(panel => '#' + panel.id === location.hash) ?? panels[0];
+}
+function showPanel(panel, focus = false) {
+  for (const item of panels) item.hidden = item !== panel;
+  for (const link of links) {
+    if (link.hash === '#' + panel.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (panel.id !== 'video') document.querySelectorAll('video').forEach(video => video.pause());
+  if (focus) {
+    panel.focus({ preventScroll: true });
+    const nav = document.querySelector('nav');
+    if (nav.getBoundingClientRect().top < 0 || nav.getBoundingClientRect().bottom > window.innerHeight) nav.scrollIntoView();
+  }
+}
+function selectPanel(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const panel = panels.find(item => '#' + item.id === event.currentTarget.hash);
+  if (!panel) return;
+  event.preventDefault();
+  if (location.hash !== event.currentTarget.hash) history.pushState(null, '', event.currentTarget.hash);
+  showPanel(panel, true);
+  if (event.currentTarget.classList.contains('footer-press')) {
+    panel.scrollIntoView({ block: 'nearest' });
+  }
+  if (event.currentTarget === openTrailer) {
+    chooseVideo(trailer.id);
+    trailer.play().catch(() => {});
+  }
+}
+document.documentElement.classList.add('js');
+showPanel(currentPanel());
+window.addEventListener('popstate', () => showPanel(currentPanel()));
+window.addEventListener('hashchange', () => showPanel(currentPanel()));
+[...links, openTrailer].forEach(link => link.addEventListener('click', selectPanel));
+
+const videos = [...document.querySelectorAll('video')];
+const videoChoices = document.querySelector('.video-choices');
+const videoButtons = [...videoChoices.querySelectorAll('button')];
+function chooseVideo(id) {
+  for (const video of videos) {
+    const selected = video.id === id;
+    if (!selected) video.pause();
+    video.closest('figure').hidden = !selected;
+  }
+  for (const button of videoButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.video === id));
+  }
+}
+videoButtons.forEach(button => button.addEventListener('click', () => chooseVideo(button.dataset.video)));
+chooseVideo(trailer.id);
+videoChoices.hidden = false;
+videos.forEach(video => video.addEventListener('play', () => {
+  videos.filter(other => other !== video).forEach(other => other.pause());
+}));
+</script>
+</body>
+</html>
